@@ -1,9 +1,149 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GainBar — every app, its own volume</title>
-<style>:root{color-scheme:light dark;--bg:#0c0e1e;--fg:#eef0f8;--mut:#a3a8c3;--acc:#8b5cf6}body{margin:0;font:17px/1.6 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;background:var(--bg);color:var(--fg)}main{max-width:720px;margin:0 auto;padding:64px 20px}img{border-radius:22px}h1{font-size:44px;margin:.3em 0 0}p.lead{color:var(--mut);font-size:21px;margin-top:4px}a{color:#a78bfa}ul{padding-left:1.2em}footer{color:var(--mut);font-size:14px;margin-top:48px}</style></head>
-<body><main><img src="icon.png" width="112" height="112" alt="GainBar icon">
-<h1>GainBar</h1><p class="lead">Every app, its own volume. A per-app volume mixer and equalizer for your Mac's menu bar.</p>
-<ul><li>A volume slider, mute and balance for every app, with boost up to 200 %</li><li>Solo one app with a click</li><li>Auto-Duck lowers everything else while you're on a call</li><li>Parametric equalizer with presets and headphone correction</li><li>No driver to install: built on Apple's Core Audio process taps (macOS 14.4+)</li></ul>
-<p>Available on the Mac App Store.</p>
-<p><a href="support.html">Support</a> · <a href="privacy.html">Privacy Policy</a></p>
-<footer>© 2026 Dilshad Ahmed</footer></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GainBar: every app, its own volume</title>
+<meta name="description" content="GainBar is a per-app volume mixer and equalizer for your Mac's menu bar. Turn any app down, boost it to 200 %, solo it, and let calls lower everything else. Free for 7 days.">
+<meta property="og:title" content="GainBar: every app, its own volume">
+<meta property="og:description" content="A per-app volume mixer and equalizer for your Mac's menu bar. Free for 7 days, then one purchase.">
+<meta property="og:image" content="https://dilshad55.github.io/gainbar/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<style>
+:root{--bg:#0b0b1a;--panel:#14142a;--line:rgba(255,255,255,.09);--fg:#f1f0fa;--mut:#a6a4c4;--acc:#9b6bff;--acc2:#2bd4e8;--warm:#ffb15c;--radius:18px}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;font:17px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",sans-serif;color:var(--fg);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:#c4a8ff}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header.top{position:sticky;top:0;z-index:5;background:rgba(11,11,26,.72);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:12px;height:60px}
+header.top img{width:30px;height:30px}
+header.top b{font-size:17px}
+header.top nav{margin-left:auto;display:flex;gap:22px;font-size:15px}
+header.top nav a{color:var(--mut);text-decoration:none}
+header.top nav a:hover{color:var(--fg)}
+.hero{position:relative;min-height:560px;display:flex;align-items:center;background:url(img/hero.jpg) right center/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 18%,rgba(11,11,26,.75) 48%,rgba(11,11,26,0) 75%),linear-gradient(0deg,var(--bg),rgba(11,11,26,0) 30%)}
+.hero .wrap{position:relative;width:100%}
+.hero .copy{max-width:520px}
+.hero img.icon{width:96px;height:96px;margin-bottom:18px}
+h1{font-size:clamp(40px,6vw,64px);line-height:1.04;letter-spacing:-.02em;margin:0 0 16px}
+.lead{font-size:21px;color:var(--mut);margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:12px;font-weight:600;text-decoration:none;color:#fff;background:linear-gradient(135deg,#8a5cff,#6a3df0);box-shadow:0 8px 30px rgba(138,92,255,.35)}
+.btn:hover{filter:brightness(1.08)}
+.note{color:var(--mut);font-size:15px}
+section{padding:88px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(30px,4vw,40px);letter-spacing:-.015em;line-height:1.15;margin:0 0 14px}
+section p.sub{color:var(--mut);font-size:19px;max-width:640px;margin:0 0 40px}
+.features{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.card img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.card div{padding:20px 22px 24px}
+.card h3{margin:0 0 6px;font-size:21px}
+.card p{margin:0;color:var(--mut)}
+.shots{display:grid;gap:26px}
+.shots img{border-radius:14px;border:1px solid var(--line)}
+.list{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 28px;margin:0;padding:0;list-style:none}
+.list li{padding-left:28px;position:relative;color:var(--mut)}
+.list li b{color:var(--fg);display:block}
+.list li::before{content:"";position:absolute;left:0;top:9px;width:12px;height:12px;border-radius:4px;background:linear-gradient(135deg,var(--acc2),var(--acc))}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:760px}
+.price .card{padding:26px}
+.price .big{font-size:40px;font-weight:700;margin:4px 0}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+details summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";float:right;color:var(--mut)}
+details[open] summary::after{content:"–"}
+details p{color:var(--mut);margin:10px 0 0}
+footer{border-top:1px solid var(--line);padding:36px 0 56px;color:var(--mut);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+footer a{color:var(--mut)}
+@media (max-width:820px){
+  .features,.price{grid-template-columns:1fr}
+  .list{grid-template-columns:1fr}
+  header.top nav{display:none}
+  .hero{min-height:620px;align-items:flex-end;padding-bottom:40px;background-position:70% center}
+  .hero::before{background:linear-gradient(0deg,var(--bg) 35%,rgba(11,11,26,.6) 70%,rgba(11,11,26,.2))}
+  section{padding:64px 0}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <img src="icon.png" alt=""><b>GainBar</b>
+  <nav><a href="#features">Features</a><a href="#screens">Screenshots</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="support.html">Support</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap"><div class="copy">
+  <img class="icon" src="icon.png" alt="GainBar app icon">
+  <h1>Every app, its own volume.</h1>
+  <p class="lead">A per-app volume mixer and equalizer that lives in your Mac's menu bar. Turn down a loud tab, boost a quiet call, solo your music.</p>
+  <div class="cta">
+    <a class="btn" href="https://apps.apple.com/app/id6836997985">Download on the Mac App Store</a>
+    <span class="note">Free for 7 days · then one purchase · macOS 14.4+</span>
+  </div>
+</div></div></div>
+
+<section id="features"><div class="wrap">
+  <h2>Everything you hear, under control.</h2>
+  <p class="sub">GainBar sits quietly in your menu bar. Click it and every app that's playing sound has its own slider.</p>
+  <div class="features">
+    <div class="card"><img src="img/feat-mixer.jpg" alt="" loading="lazy"><div><h3>Per-app volume</h3><p>Turn any app down, mute it, or boost it to 200 % with a built-in limiter so nothing clips. Scroll over a slider, or double-click for 100 %.</p></div></div>
+    <div class="card"><img src="img/feat-solo.jpg" alt="" loading="lazy"><div><h3>Solo</h3><p>Hear one app alone with a single click. Everything else waits silently until you end Solo.</p></div></div>
+    <div class="card"><img src="img/feat-duck.jpg" alt="" loading="lazy"><div><h3>Auto-Duck for calls</h3><p>When Zoom, FaceTime, Teams or Discord plays, music and videos get quieter, then come back when the call ends.</p></div></div>
+    <div class="card"><img src="img/feat-eq.jpg" alt="" loading="lazy"><div><h3>Equalizer</h3><p>Ten simple sliders, or a full parametric EQ with headphone correction. Presets switch by themselves when you change headphones.</p></div></div>
+  </div>
+</div></section>
+
+<section id="screens"><div class="wrap">
+  <h2>See it in action.</h2>
+  <p class="sub">Real screenshots of GainBar 2.0.</p>
+  <div class="shots">
+    <img src="img/shot-1-mixer.jpg" alt="The GainBar mixer with Music, Chrome, Podcasts and TV at different volumes" loading="lazy">
+    <img src="img/shot-3-duck.jpg" alt="Auto-Duck lowering other apps during a FaceTime call" loading="lazy">
+    <img src="img/shot-4-eq-simple.jpg" alt="The Simple equalizer with ten sliders" loading="lazy">
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Small touches that add up.</h2>
+  <ul class="list">
+    <li><b>Scenes</b>Save the whole mix as Meeting or Movie Night and switch in one click.</li>
+    <li><b>Keyboard control</b>Optional ⌃⌥↑ / ⌃⌥↓ for the app you're using, with an on-screen indicator.</li>
+    <li><b>Set it before it plays</b>Add an app to the mixer so its volume is right from the first second.</li>
+    <li><b>No driver</b>Built on Apple's Core Audio process taps. Nothing to install or uninstall.</li>
+    <li><b>Never stuck silent</b>Recovers after sleep and when headphones reconnect. Off means normal sound.</li>
+    <li><b>Private</b>No account, no analytics. Audio is never recorded or sent anywhere.</li>
+  </ul>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+  <h2>Try it free. Buy it once.</h2>
+  <p class="sub">No subscription. If you bought GainBar 1, you're already unlocked.</p>
+  <div class="price">
+    <div class="card"><div class="note">First 7 days</div><div class="big">Free</div><p class="note">Every feature, no limits. Start the trial in the app.</p></div>
+    <div class="card"><div class="note">After the trial</div><div class="big">$4.99</div><p class="note">One-time purchase. Yours for good, shared with your family.</p></div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>Questions</h2>
+  <details><summary>Does GainBar record my audio?</summary><p>No. macOS asks you to allow "system audio recording" because that's how GainBar reaches each app's sound to change its volume. The sound is adjusted live in memory and is never recorded, saved or sent anywhere.</p></details>
+  <details><summary>What happens when the trial ends?</summary><p>GainBar turns itself off, so your Mac plays sound exactly as normal. Nothing is left muted. Unlock it any time to carry on with your settings.</p></details>
+  <details><summary>Do I need to install a driver?</summary><p>No. GainBar uses Apple's own Core Audio process taps, available since macOS 14.4. Your output device is never changed.</p></details>
+  <details><summary>Does it work with Chrome, Safari and Electron apps?</summary><p>Yes. GainBar groups helper processes with the app they belong to, so a browser shows up as one row.</p></details>
+  <details><summary>I bought GainBar 1. Do I pay again?</summary><p>No. GainBar recognises your original purchase and stays unlocked. If it doesn't, choose Restore Purchases in Settings → Purchase.</p></details>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© 2026 Dilshad Ahmed</span>
+  <a href="support.html">Support</a>
+  <a href="privacy.html">Privacy Policy</a>
+</div></footer>
+</body>
+</html>
